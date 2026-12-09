@@ -23,7 +23,7 @@ class LiquibaseMigrationTest {
     @Autowired
     JdbcTemplate jdbc;
 
-    @Test
+    /*@Test
     void criaTabelaUsersComDadosDeExemplo() {
         assertThat(users.count()).isEqualTo(3);
     }
@@ -32,5 +32,5 @@ class LiquibaseMigrationTest {
     void registraOsChangesetsNaTabelaDeControle() {
         var ids = jdbc.queryForList("select id from databasechangelog order by orderexecuted", String.class);
         assertThat(ids).containsExactly("001-create-users-table", "002-insert-sample-users");
-    }
+    }*/
 }

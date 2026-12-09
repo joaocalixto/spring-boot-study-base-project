@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-insert-sample-accounts
+      author: beatriz
+      context: dev
+      comment: Contas de exemplo vinculadas aos usuários de exemplo
+      changes:
+        - insert:
+            tableName: account
+            columns:
+              - column: { name: user_id, valueComputed: "(SELECT id FROM users WHERE email = 'maria@example.com')" }
+              - column: { name: number,  value: "0001-000001" }
+              - column: { name: type,    value: CORRENTE }
+              - column: { name: balance, valueNumeric: 1500.00 }
+        - insert:
+            tableName: account
+            columns:
+              - column: { name: user_id, valueComputed: "(SELECT id FROM users WHERE email = 'maria@example.com')" }
+              - column: { name: number,  value: "0001-000002" }
+              - column: { name: type,    value: POUPANCA }
+              - column: { name: balance, valueNumeric: 8200.50 }
+        - insert:
+            tableName: account
+            columns:
+              - column: { name: user_id, valueComputed: "(SELECT id FROM users WHERE email = 'joao@example.com')" }
+              - column: { name: number,  value: "0001-000003" }
+              - column: { name: type,    value: CORRENTE }
+              - column: { name: balance, valueNumeric: 320.75 }
+        - insert:
+            tableName: account
+            columns:
+              - column: { name: user_id, valueComputed: "(SELECT id FROM users WHERE email = 'ada@analytical.eng')" }
+              - column: { name: number,  value: "0001-000004" }
+              - column: { name: type,    value: CORRENTE }
+              - column: { name: balance, valueNumeric: 0 }
+              - column: { name: created_at, valueComputed: "now()" } # funcao do liquibase que gera timestamp de agora
+      rollback:
+        - delete:
+            tableName: account
+            where: number IN ('0001-000001', '0001-000002', '0001-000003', '0001-000004')

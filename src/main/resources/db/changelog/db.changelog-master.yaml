@@ -6,3 +6,7 @@ databaseChangeLog:
       file: db/changelog/changes/001-create-users-table.yaml
   - include:
       file: db/changelog/changes/002-insert-sample-users.yaml
+  - include:
+      file: db/changelog/changes/003-create-account-table.yaml
+  - include:
+      file: db/changelog/changes/004-insert-sample-accounts.yaml
